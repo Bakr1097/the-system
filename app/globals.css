@@ -3,25 +3,75 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #030712;
+  --foreground: #f9fafb;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes slide-down {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+/* Checkbox: scale in from small → overshoot → settle */
+@keyframes fill-pop {
+  0%   { transform: scale(0.65); }
+  55%  { transform: scale(1.24); }
+  80%  { transform: scale(0.96); }
+  100% { transform: scale(1);    }
+}
+
+/* Checkmark SVG path draws itself */
+@keyframes draw-check {
+  from { stroke-dashoffset: 20; }
+  to   { stroke-dashoffset: 0;  }
+}
+
+/* "+XP" label floats up and vanishes */
+@keyframes float-up-fade {
+  0%   { transform: translateY(0);     opacity: 1; }
+  100% { transform: translateY(-22px); opacity: 0; }
+}
+
+/* Level-up modal card springs in */
+@keyframes level-up-enter {
+  from { transform: scale(0.78); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Generic backdrop fade */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { text-wrap: balance; }
+
+  .animate-slide-down {
+    animation: slide-down 0.25s ease-out forwards;
+  }
+  .animate-fill-pop {
+    animation: fill-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  /* applied directly to the SVG <path> — animates stroke-dashoffset */
+  .animate-draw-check {
+    stroke-dasharray:  20;
+    stroke-dashoffset: 20;
+    animation: draw-check 0.28s ease-out 0.15s both;
+  }
+  .animate-float-xp {
+    animation: float-up-fade 0.65s ease-out forwards;
+  }
+  .animate-level-up-enter {
+    animation: level-up-enter 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out forwards;
   }
 }
